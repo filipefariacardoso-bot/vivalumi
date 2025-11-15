@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CuidarBem Pediatria - Bem-vindo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Colors */
+    --pink: #FAD1E2;
+    --blue: #CDE5F8;
+    --yellow: #FBF0D0;
+    --mint: #D8EFE9;
+    --bg-page: #FCFBF8;
+    --bg-surface: #FFFFFF;
+    --text-primary: #4A4441;
+    --text-secondary: #8D8480;
+    --border-subtle: #EAE5E2;
+    --success: #5CB85C;
+    --warning: #F0AD4E;
+    --error: #D9534F;
+
+    /* Spacing */
+    --space-8: 8px;
+    --space-16: 16px;
+    --space-24: 24px;
+    --space-32: 32px;
+    --space-48: 48px;
+    --space-64: 64px;
+
+    /* Border Radius */
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-full: 9999px;
+
+    /* Shadows */
+    --shadow-md: 0px 4px 12px 0px rgba(74, 68, 65, 0.08);
+    --shadow-lg: 0px 8px 24px 0px rgba(74, 68, 65, 0.12);
+}
+
+body {
+    font-family: 'Baloo 2', cursive, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.6;
+    font-size: 18px;
+}
+
+/* Welcome Page */
+.welcome-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-24);
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-card {
+    background: var(--bg-surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: var(--space-48);
+    max-width: 500px;
+    width: 100%;
+    z-index: 10;
+}
+
+.logo-section {
+    text-align: center;
+    margin-bottom: var(--space-32);
+}
+
+.logo-icon {
+    width: 100px;
+    height: 100px;
+    margin-bottom: var(--space-16);
+}
+
+.welcome-title {
+    font-size: 38px;
+    font-weight: 600;
+    margin-bottom: var(--space-8);
+    color: var(--text-primary);
+}
+
+.welcome-subtitle {
+    font-size: 18px;
+    color: var(--text-secondary);
+}
+
+.auth-tabs {
+    display: flex;
+    gap: var(--space-8);
+    margin-bottom: var(--space-32);
+    background: var(--bg-page);
+    padding: var(--space-8);
+    border-radius: var(--radius-md);
+}
+
+.tab-button {
+    flex: 1;
+    padding: var(--space-16);
+    border: none;
+    background: transparent;
+    border-radius: var(--radius-md);
+    font-family: 'Baloo 2', cursive;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 200ms ease-out;
+}
+
+.tab-button.active {
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-md);
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    height: 56px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 0 var(--space-16);
+    font-family: 'Baloo 2', cursive;
+    font-size: 16px;
+    color: var(--text-primary);
+    transition: all 200ms ease-out;
+}
+
+.form-group textarea {
+    height: auto;
+    padding: var(--space-16);
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border: 2px solid var(--blue);
+    box-shadow: 0 0 0 3px rgba(205, 229, 248, 0.5);
+}
+
+.btn-primary {
+    height: 56px;
+    background: var(--blue);
+    color: var(--text-primary);
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: 'Baloo 2', cursive;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 200ms ease-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 var(--space-24);
+}
+
+.btn-primary:hover {
+    filter: brightness(95%);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.btn-secondary {
+    height: 48px;
+    background: var(--bg-page);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    font-family: 'Baloo 2', cursive;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 200ms ease-out;
+    padding: 0 var(--space-24);
+}
+
+.btn-secondary:hover {
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-md);
+}
+
+.forgot-password {
+    text-align: center;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+    margin-top: var(--space-16);
+}
+
+.forgot-password:hover {
+    color: var(--text-primary);
+}
+
+.quick-actions {
+    margin-top: var(--space-32);
+    text-align: center;
+}
+
+.small-text {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-8);
+}
+
+.link-primary {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 16px;
+}
+
+.link-primary:hover {
+    text-decoration: underline;
+}
+
+.illustration-container {
+    position: absolute;
+    right: -100px;
+    opacity: 0.3;
+    width: 400px;
+    height: 400px;
+    pointer-events: none;
+}
+
+/* App Layout */
+.app-container {
+    display: flex;
+    min-height: 100vh;
+    background: var(--bg-page);
+}
+
+/* Sidebar */
+.sidebar {
+    width: 280px;
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-md);
+    padding: var(--space-32);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-16);
+    margin-bottom: var(--space-48);
+}
+
+.logo-icon-small {
+    width: 50px;
+    height: 50px;
+}
+
+.sidebar-header h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    flex: 1;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-16);
+    padding: var(--space-16);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 200ms ease-out;
+}
+
+.nav-item:hover {
+    background: var(--bg-page);
+    color: var(--text-primary);
+}
+
+.nav-item.active {
+    background: var(--blue);
+    color: var(--text-primary);
+}
+
+.nav-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.btn-logout {
+    margin-top: var(--space-24);
+    height: 48px;
+    background: var(--error);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: 'Baloo 2', cursive;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-8);
+    transition: all 200ms ease-out;
+}
+
+.btn-logout:hover {
+    filter: brightness(90%);
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    margin-left: 280px;
+    padding: var(--space-32);
+    overflow-y: auto;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--space-48);
+}
+
+.greeting h1 {
+    font-size: 38px;
+    font-weight: 600;
+    margin-bottom: var(--space-8);
+}
+
+.greeting-subtitle {
+    font-size: 18px;
+    color: var(--text-secondary);
+}
+
+.notification-badge {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    background: var(--bg-surface);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+    transition: all 200ms ease-out;
+}
+
+.notification-badge:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.notification-badge svg {
+    width: 24px;
+    height: 24px;
+    color: var(--text-primary);
+}
+
+.badge-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: var(--error);
+    color: white;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Content Sections */
+.content-section {
+    display: none;
+}
+
+.content-section.active {
+    display: block;
+    animation: fadeIn 300ms ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.section-header {
+    margin-bottom: var(--space-32);
+}
+
+.section-header h2 {
+    font-size: 30px;
+    font-weight: 600;
+    margin-bottom: var(--space-8);
+}
+
+.section-header p {
+    font-size: 18px;
+    color: var(--text-secondary);
+}
+
+/* Cards Grid */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-24);
+    margin-bottom: var(--space-48);
+}
+
+.card {
+    background: var(--bg-surface);
+    border-radius: var(--radius-lg);
+    padding: var(--space-24);
+    box-shadow: var(--shadow-md);
+    transition: all 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.card-highlight {
+    background: linear-gradient(135deg, var(--blue) 0%, var(--mint) 100%);
+}
+
+.card-icon {
+    width: 64px;
+    height: 64px;
+    background: var(--mint);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-16);
+}
+
+.card-icon svg {
+    width: 32px;
+    height: 32px;
+    color: var(--text-primary);
+}
+
+.card h3 {
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: var(--space-8);
+}
+
+.card p {
+    color: var(--text-secondary);
+    margin-bottom: var(--space-16);
+}
+
+.card-big-text {
+    font-size: 30px !important;
+    font-weight: 600 !important;
+    color: var(--text-primary) !important;
+    margin: var(--space-8) 0 !important;
+}
+
+.card-small-text {
+    font-size: 16px;
+    color: var(--text-secondary);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .sidebar {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: var(--space-16);
+    }
+
+    .top-bar {
+        flex-direction: column;
+        gap: var(--space-16);
+    }
+
+    .greeting h1 {
+        font-size: 30px;
+    }
+
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-container {
+        padding: var(--space-16);
+    }
+
+    .welcome-card {
+        padding: var(--space-24);
+    }
+
+    .illustration-container {
+        display: none;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Welcome Page -->
+    <div id="welcomePage" class="welcome-container">
+        <div class="welcome-card">
+            <div class="logo-section">
+                <svg class="logo-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="45" fill="#CDE5F8"/>
+                    <path d="M50 20C50 20 35 25 35 40C35 50 42 55 50 55C58 55 65 50 65 40C65 25 50 20 50 20Z" fill="#FAD1E2"/>
+                    <circle cx="42" cy="38" r="3" fill="#4A4441"/>
+                    <circle cx="58" cy="38" r="3" fill="#4A4441"/>
+                    <path d="M40 48C40 48 45 52 50 52C55 52 60 48 60 48" stroke="#4A4441" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M30 60C30 60 50 80 50 80C50 80 70 60 70 60" fill="#D8EFE9"/>
+                    <circle cx="50" cy="65" r="8" fill="#FFFFFF"/>
+                    <path d="M50 61V69M46 65H54" stroke="#5CB85C" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <h1 class="welcome-title">CuidarBem Pediatria</h1>
+                <p class="welcome-subtitle">Cuidado e carinho para seu pequeno</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="tab-button active" onclick="showLogin()">Entrar</button>
+                <button class="tab-button" onclick="showRegister()">Cadastrar</button>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="loginEmail">E-mail</label>
+                    <input type="email" id="loginEmail" placeholder="seu@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Senha</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary">Entrar</button>
+                <a href="#" class="forgot-password">Esqueceu a senha?</a>
+            </form>
+
+            <form id="registerForm" class="auth-form" style="display: none;">
+                <div class="form-group">
+                    <label for="parentName">Nome do Responsável</label>
+                    <input type="text" id="parentName" placeholder="Nome completo" required>
+                </div>
+                <div class="form-group">
+                    <label for="childName">Nome da Criança</label>
+                    <input type="text" id="childName" placeholder="Nome do pequeno" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">E-mail</label>
+                    <input type="email" id="registerEmail" placeholder="seu@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Telefone</label>
+                    <input type="tel" id="phone" placeholder="(75) 99999-9999" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Senha</label>
+                    <input type="password" id="registerPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary">Cadastrar</button>
+            </form>
+
+            <div class="quick-actions">
+                <p class="small-text">Primeira visita?</p>
+                <a href="#" class="link-primary" onclick="showRegister()">Saiba mais sobre nossos serviços</a>
+            </div>
+        </div>
+
+        <div class="illustration-container">
+            <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="200" cy="200" r="150" fill="#FBF0D0" opacity="0.3"/>
+                <circle cx="200" cy="180" r="60" fill="#FAD1E2"/>
+                <circle cx="185" cy="170" r="8" fill="#4A4441"/>
+                <circle cx="215" cy="170" r="8" fill="#4A4441"/>
+                <path d="M180 190C180 190 190 200 200 200C210 200 220 190 220 190" stroke="#4A4441" stroke-width="3" stroke-linecap="round"/>
+                <ellipse cx="200" cy="280" rx="50" ry="70" fill="#CDE5F8"/>
+                <circle cx="150" cy="250" r="25" fill="#CDE5F8"/>
+                <circle cx="250" cy="250" r="25" fill="#CDE5F8"/>
+                <path d="M200 350L180 360L170 370M200 350L220 360L230 370" stroke="#4A4441" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- App Dashboard -->
+    <div id="appDashboard" class="app-container" style="display: none;">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <svg class="logo-icon-small" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="45" fill="#CDE5F8"/>
+                    <path d="M50 20C50 20 35 25 35 40C35 50 42 55 50 55C58 55 65 50 65 40C65 25 50 20 50 20Z" fill="#FAD1E2"/>
+                    <circle cx="42" cy="38" r="3" fill="#4A4441"/>
+                    <circle cx="58" cy="38" r="3" fill="#4A4441"/>
+                    <path d="M40 48C40 48 45 52 50 52C55 52 60 48 60 48" stroke="#4A4441" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <h2>CuidarBem</h2>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item active" onclick="showSection('dashboard')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                        <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                        <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                        <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                    </svg>
+                    <span>Início</span>
+                </li>
+                <li class="nav-item" onclick="showSection('services')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                    </svg>
+                    <span>Serviços</span>
+                </li>
+                <li class="nav-item" onclick="showSection('location')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    <span>Localização</span>
+                </li>
+                <li class="nav-item" onclick="showSection('payment')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                        <line x1="1" y1="10" x2="23" y2="10"></line>
+                    </svg>
+                    <span>Pagamento</span>
+                </li>
+            </ul>
+
+            <button class="btn-logout" onclick="logout()">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                </svg>
+                Sair
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="top-bar">
+                <div class="greeting">
+                    <h1 id="greetingText">Olá, Família! 👋</h1>
+                    <p class="greeting-subtitle">Como podemos ajudar hoje?</p>
+                </div>
+                <div class="notification-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                    </svg>
+                    <span class="badge-count">2</span>
+                </div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <div class="cards-grid">
+                    <div class="card card-highlight">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <h3>Próxima Consulta</h3>
+                        <p class="card-big-text">20 Nov 2025</p>
+                        <p class="card-small-text">15:30 - Consulta Pediátrica</p>
+                    </div>
+
+                    <div class="card" onclick="showSection('services')">
+                        <div class="card-icon" style="background: #FAD1E2;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </div>
+                        <h3>Nossos Serviços</h3>
+                        <p>Consultas e procedimentos</p>
+                    </div>
+
+                    <div class="card" onclick="showSection('payment')">
+                        <div class="card-icon" style="background: #D8EFE9;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3>Pagamento</h3>
+                        <p>Pague via PIX</p>
+                    </div>
+                </div>
+
+                <div class="section-header">
+                    <h2>Informações Importantes</h2>
+                    <div class="cards-grid">
+                        <div class="card">
+                            <h4>📍 Endereço</h4>
+                            <p>Av. Artemia Postes, 8220<br>Bairro Sim, Feira de Santana<br>CEP: 44085-370</p>
+                        </div>
+                        <div class="card">
+                            <h4>📞 Contato</h4>
+                            <p>Telefone: (75) 99939-3940<br>Horários: Seg-Sex 8h-18h<br>Sáb: 8h-12h</p>
+                        </div>
+                        <div class="card">
+                            <h4>💳 Pagamento</h4>
+                            <p>Pagamentos via PIX<br>Chave: 068.695.456-42<br>QR Code disponível</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services Section -->
+            <section id="services" class="content-section">
+                <div class="section-header">
+                    <h2>Nossos Serviços</h2>
+                    <p>Confira tudo que oferecemos para cuidar da saúde do seu pequeno</p>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-icon" style="background: #CDE5F8;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </div>
+                        <h3>Consulta Pediátrica</h3>
+                        <p>Acompanhamento geral do desenvolvimento infantil</p>
+                        <div style="background: var(--blue); padding: 8px 16px; border-radius: 8px; font-weight: 600;">R$ 200,00</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon" style="background: #FAD1E2;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                            </svg>
+                        </div>
+                        <h3>Puericultura</h3>
+                        <p>Acompanhamento mensal do bebê</p>
+                        <div style="background: var(--pink); padding: 8px 16px; border-radius: 8px; font-weight: 600;">R$ 180,00</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon" style="background: #D8EFE9;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
+                            </svg>
+                        </div>
+                        <h3>Neonatologia</h3>
+                        <p>Consulta para recém-nascidos</p>
+                        <div style="background: var(--mint); padding: 8px 16px; border-radius: 8px; font-weight: 600;">R$ 250,00</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon" style="background: #FBF0D0;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+                            </svg>
+                        </div>
+                        <h3>Vacinação</h3>
+                        <p>Aplicação de vacinas do calendário</p>
+                        <div style="background: var(--yellow); padding: 8px 16px; border-radius: 8px; font-weight: 600;">Consultar</div>
+                    </div>
+                </div>
+
+                <div class="section-header" style="margin-top: 48px;">
+                    <h2>Procedimentos</h2>
+                    <div class="cards-grid">
+                        <div class="card">
+                            <div class="card-icon" style="background: #CDE5F8;">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                                </svg>
+                            </div>
+                            <h3>Teste do Pezinho</h3>
+                            <p>Triagem neonatal completa</p>
+                            <div style="background: var(--blue); padding: 8px 16px; border-radius: 8px; font-weight: 600;">R$ 150,00</div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-icon" style="background: #FAD1E2;">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    <path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                </svg>
+                            </div>
+                            <h3>Teste do Olhinho</h3>
+                            <p>Avaliação oftalmológica neonatal</p>
+                            <div style="background: var(--pink); padding: 8px 16px; border-radius: 8px; font-weight: 600;">R$ 120,00</div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-icon" style="background: #D8EFE9;">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                                </svg>
+                            </div>
+                            <h3>Nebulização</h3>
+                            <p>Tratamento respiratório</p>
+                            <div style="background: var(--mint); padding: 8px 16px; border-radius: 8px; font-weight: 600;">R$ 80,00</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Location Section -->
+            <section id="location" class="content-section">
+                <div class="section-header">
+                    <h2>Nossa Localização</h2>
+                    <p>Venha nos visitar! Estamos prontos para receber você</p>
+                </div>
+
+                <div class="card" style="padding: 32px;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+                        <div>
+                            <h3 style="margin-bottom: 24px;">📍 Endereço</h3>
+                            <p style="font-size: 18px; line-height: 1.8;">
+                                <strong>Avenida Artemia Postes, 8220</strong><br>
+                                Bairro Sim, Feira de Santana - BA<br>
+                                <strong>CEP:</strong> 44085-370
+                            </p>
+
+                            <h3 style="margin: 32px 0 24px 0;">📞 Contato</h3>
+                            <p style="font-size: 18px; line-height: 1.8;">
+                                <strong>Telefone:</strong> (75) 99939-3940<br>
+                                <strong>WhatsApp:</strong> <a href="https://wa.me/557599393940" style="color: var(--text-primary);">Clique aqui</a>
+                            </p>
+
+                            <h3 style="margin: 32px 0 24px 0;">⏰ Horário</h3>
+                            <p style="font-size: 18px; line-height: 1.8;">
+                                Segunda a Sexta: <strong>8h às 18h</strong><br>
+                                Sábado: <strong>8h às 12h</strong><br>
+                                Domingo: <strong>Fechado</strong>
+                            </p>
+
+                            <button class="btn-primary" onclick="openDirections()" style="margin-top: 32px;">
+                                🗺️ Como Chegar (Google Maps)
+                            </button>
+                        </div>
+
+                        <div>
+                            <h3 style="margin-bottom: 24px;">🗺️ Mapa</h3>
+                            <div style="background: var(--bg-page); border-radius: 16px; padding: 24px; text-align: center;">
+                                <p style="margin-bottom: 16px;">Clique no botão abaixo para abrir no Google Maps:</p>
+                                <button class="btn-secondary" onclick="openDirections()">
+                                    📍 Ver Localização
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Payment Section -->
+            <section id="payment" class="content-section">
+                <div class="section-header">
+                    <h2>Pagamento</h2>
+                    <p>Realize o pagamento de forma rápida e segura via PIX</p>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="card">
+                        <h3>💳 PIX - Pagamento Instantâneo</h3>
+                        <p style="margin-bottom: 24px;">Escaneie o QR Code ou copie a chave PIX</p>
+                        
+                        <div style="background: var(--bg-page); padding: 32px; border-radius: 16px; text-align: center; margin-bottom: 24px;">
+                            <div style="width: 200px; height: 200px; background: white; margin: 0 auto; border-radius: 8px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--border-subtle);">
+                                <div style="text-align: center;">
+                                    <div style="font-size: 24px; margin-bottom: 8px;">📱</div>
+                                    <div style="font-size: 14px;">QR Code PIX</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="background: var(--bg-page); padding: 16px; border-radius: 8px; margin-bottom: 16px;">
+                            <p style="font-size: 14px; margin-bottom: 8px;">Chave PIX (CPF):</p>
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <code style="background: white; padding: 8px 16px; border-radius: 4px; flex: 1; font-family: monospace;">068.695.456-42</code>
+                                <button class="btn-secondary" onclick="copyPixKey()">Copiar</button>
+                            </div>
+                        </div>
+
+                        <div style="background: var(--yellow); padding: 16px; border-radius: 8px;">
+                            <p style="font-size: 14px;">💡 <strong>Dica:</strong> Após o pagamento, envie o comprovante via WhatsApp para confirmação</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>💰 Tabela de Preços</h3>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 16px;">
+                            <div style="display: flex; justify-content: space-between; padding: 16px; background: var(--bg-page); border-radius: 8px;">
+                                <span>Consulta Pediátrica</span>
+                                <span style="font-weight: 600; color: var(--success);">R$ 200,00</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 16px; background: var(--bg-page); border-radius: 8px;">
+                                <span>Puericultura</span>
+                                <span style="font-weight: 600; color: var(--success);">R$ 180,00</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 16px; background: var(--bg-page); border-radius: 8px;">
+                                <span>Neonatologia</span>
+                                <span style="font-weight: 600; color: var(--success);">R$ 250,00</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 16px; background: var(--bg-page); border-radius: 8px;">
+                                <span>Teste do Pezinho</span>
+                                <span style="font-weight: 600; color: var(--success);">R$ 150,00</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 16px; background: var(--bg-page); border-radius: 8px;">
+                                <span>Teste do Olhinho</span>
+                                <span style="font-weight: 600; color: var(--success);">R$ 120,00</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 16px; background: var(--bg-page); border-radius: 8px;">
+                                <span>Nebulização</span>
+                                <span style="font-weight: 600; color: var(--success);">R$ 80,00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // App State
+        let currentTab = 'login';
+        let isLoggedIn = false;
+
+        // Authentication Functions
+        function showLogin() {
+            currentTab = 'login';
+            document.getElementById('loginForm').style.display = 'flex';
+            document.getElementById('registerForm').style.display = 'none';
+            
+            const tabs = document.querySelectorAll('.tab-button');
+            tabs[0].classList.add('active');
+            tabs[1].classList.remove('active');
+        }
+
+        function showRegister() {
+            currentTab = 'register';
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('registerForm').style.display = 'flex';
+            
+            const tabs = document.querySelectorAll('.tab-button');
+            tabs[0].classList.remove('active');
+            tabs[1].classList.add('active');
+        }
+
+        // Handle Login Form
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (email && password) {
+                // Store user info
+                localStorage.setItem('userEmail', email);
+                localStorage.setItem('isLoggedIn', 'true');
+                
+                // Show app
+                showApp();
+            } else {
+                alert('Por favor, preencha todos os campos');
+            }
+        });
+
+        // Handle Register Form
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const parentName = document.getElementById('parentName').value;
+            const childName = document.getElementById('childName').value;
+            const email = document.getElementById('registerEmail').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('registerPassword').value;
+            
+            if (parentName && childName && email && phone && password) {
+                // Store user info
+                localStorage.setItem('parentName', parentName);
+                localStorage.setItem('childName', childName);
+                localStorage.setItem('userEmail', email);
+                localStorage.setItem('userPhone', phone);
+                localStorage.setItem('isLoggedIn', 'true');
+                
+                alert('Cadastro realizado com sucesso! Bem-vindo à CuidarBem Pediatria!');
+                
+                // Show app
+                showApp();
+            } else {
+                alert('Por favor, preencha todos os campos');
+            }
+        });
+
+        // Phone mask
+        document.getElementById('phone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 11) value = value.slice(0, 11);
+            
+            if (value.length > 6) {
+                value = `(${value.slice(0, 2)}) ${value.slice(2, 7)}-${value.slice(7)}`;
+            } else if (value.length > 2) {
+                value = `(${value.slice(0, 2)}) ${value.slice(2)}`;
+            } else if (value.length > 0) {
+                value = `(${value}`;
+            }
+            
+            e.target.value = value;
+        });
+
+        // Show App Dashboard
+        function showApp() {
+            document.getElementById('welcomePage').style.display = 'none';
+            document.getElementById('appDashboard').style.display = 'flex';
+            
+            // Load user data
+            loadUserData();
+        }
+
+        // Load User Data
+        function loadUserData() {
+            const parentName = localStorage.getItem('parentName') || 'Família';
+            document.getElementById('greetingText').textContent = `Olá, ${parentName}! 👋`;
+        }
+
+        // Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Show selected section
+            const activeSection = document.getElementById(sectionId);
+            if (activeSection) {
+                activeSection.classList.add('active');
+            }
+            
+            // Update navigation
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+        }
+
+        // Logout
+        function logout() {
+            if (confirm('Deseja realmente sair?')) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
+
+        // Functions
+        function openDirections() {
+            const address = 'Avenida Artemia Postes, 8220, Bairro Sim, Feira de Santana, BA, 44085-370';
+            const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`;
+            window.open(mapsUrl, '_blank');
+        }
+
+        function copyPixKey() {
+            const pixKey = '068.695.456-42';
+            navigator.clipboard.writeText(pixKey).then(() => {
+                alert('Chave PIX copiada: 068.695.456-42');
+            }).catch(() => {
+                alert('Chave PIX: 068.695.456-42');
+            });
+        }
+
+        // Check login status on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            if (isLoggedIn) {
+                showApp();
+            }
+        });
+    </script>
+</body>
+</html>

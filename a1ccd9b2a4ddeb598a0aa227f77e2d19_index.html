@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CuidarBem Pediatria - Bem-vindo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="welcome-container">
+        <div class="welcome-card">
+            <div class="logo-section">
+                <svg class="logo-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="45" fill="#CDE5F8"/>
+                    <path d="M50 20C50 20 35 25 35 40C35 50 42 55 50 55C58 55 65 50 65 40C65 25 50 20 50 20Z" fill="#FAD1E2"/>
+                    <circle cx="42" cy="38" r="3" fill="#4A4441"/>
+                    <circle cx="58" cy="38" r="3" fill="#4A4441"/>
+                    <path d="M40 48C40 48 45 52 50 52C55 52 60 48 60 48" stroke="#4A4441" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M30 60C30 60 50 80 50 80C50 80 70 60 70 60" fill="#D8EFE9"/>
+                    <circle cx="50" cy="65" r="8" fill="#FFFFFF"/>
+                    <path d="M50 61V69M46 65H54" stroke="#5CB85C" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <h1 class="welcome-title">CuidarBem Pediatria</h1>
+                <p class="welcome-subtitle">Cuidado e carinho para seu pequeno</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="tab-button active" onclick="showLogin()">Entrar</button>
+                <button class="tab-button" onclick="showRegister()">Cadastrar</button>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="loginEmail">E-mail</label>
+                    <input type="email" id="loginEmail" placeholder="seu@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Senha</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary">Entrar</button>
+                <a href="#" class="forgot-password">Esqueceu a senha?</a>
+            </form>
+
+            <form id="registerForm" class="auth-form" style="display: none;">
+                <div class="form-group">
+                    <label for="parentName">Nome do Responsável</label>
+                    <input type="text" id="parentName" placeholder="Nome completo" required>
+                </div>
+                <div class="form-group">
+                    <label for="childName">Nome da Criança</label>
+                    <input type="text" id="childName" placeholder="Nome do pequeno" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">E-mail</label>
+                    <input type="email" id="registerEmail" placeholder="seu@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Telefone</label>
+                    <input type="tel" id="phone" placeholder="(75) 99999-9999" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Senha</label>
+                    <input type="password" id="registerPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary">Cadastrar</button>
+            </form>
+
+            <div class="quick-actions">
+                <p class="small-text">Primeira visita?</p>
+                <a href="#" class="link-primary" onclick="showRegister()">Saiba mais sobre nossos serviços</a>
+            </div>
+        </div>
+
+        <div class="illustration-container">
+            <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="200" cy="200" r="150" fill="#FBF0D0" opacity="0.3"/>
+                <circle cx="200" cy="180" r="60" fill="#FAD1E2"/>
+                <circle cx="185" cy="170" r="8" fill="#4A4441"/>
+                <circle cx="215" cy="170" r="8" fill="#4A4441"/>
+                <path d="M180 190C180 190 190 200 200 200C210 200 220 190 220 190" stroke="#4A4441" stroke-width="3" stroke-linecap="round"/>
+                <ellipse cx="200" cy="280" rx="50" ry="70" fill="#CDE5F8"/>
+                <circle cx="150" cy="250" r="25" fill="#CDE5F8"/>
+                <circle cx="250" cy="250" r="25" fill="#CDE5F8"/>
+                <path d="M200 350L180 360L170 370M200 350L220 360L230 370" stroke="#4A4441" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>
