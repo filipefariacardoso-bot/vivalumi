@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: vivalumi-secretary
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11"
+      - key: PORT
+        value: "8000"
+      # Adicione as demais variáveis no painel do Render
